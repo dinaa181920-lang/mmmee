@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>عيد ميلادي ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+• {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+-webkit-tap-highlight-color: transparent;
+}
+
+body {
+min-height: 100vh;
+background: linear-gradient(145deg, #2d2f36 0%, #4b4d55 45%, #e6cb67 100%);
+color: #2b2d32;
+font-family: 'Amiri', serif;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+padding: 18px;
+overflow-x: hidden;
+position: relative;
+}
+
+.page-toggle {
+display: none;
+}
+
+/* زر الموسيقى وحده في الفوق */
+.top-music-btn {
+position: fixed;
+top: 14px;
+left: 14px;
+z-index: 50;
+width: 44px;
+height: 44px;
+border-radius: 50%;
+border: 1.5px solid rgba(255, 243, 184, 0.85);
+background: rgba(45, 47, 54, 0.72);
+color: #fff3b8;
+font-family: 'Cairo', sans-serif;
+font-size: 18px;
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+backdrop-filter: blur(8px);
+transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.top-music-btn:active {
+transform: scale(0.94);
+}
+
+.top-music-btn.playing {
+background: linear-gradient(135deg, #b99924, #2d2f36);
+color: #ffffff;
+animation: musicPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes musicPulse {
+0%, 100% { transform: scale(1); }
+50% { transform: scale(1.07); }
+}
+
+/* نجوم ساطعة */
+.stars-bg {
+position: fixed;
+inset: 0;
+pointer-events: none;
+z-index: 1;
+}
+.star {
+position: absolute;
+color: #fffbe6;
+font-size: 14px;
+text-shadow: 0 0 8px #fff, 0 0 16px #f7d969;
+animation: twinkle 2s ease-in-out infinite;
+}
+@keyframes twinkle {
+0%, 100% { opacity: 0.3; transform: scale(0.8); }
+50% { opacity: 1; transform: scale(1.3); }
+}
+
+/* إيموجيات طائرة */
+.emojis-bg {
+position: fixed;
+inset: 0;
+pointer-events: none;
+z-index: 2;
+overflow: hidden;
+}
+.em {
+position: absolute;
+bottom: -40px;
+font-size: 20px;
+animation: floatUp 8s linear infinite;
+}
+@keyframes floatUp {
+0% { transform: translateY(0) scale(0.9); opacity: 0; }
+15% { opacity: 0.9; }
+85% { opacity: 0.85; }
+100% { transform: translateY(-110vh) scale(1.1); opacity: 0; }
+}
+
+.top-pill {
+position: relative;
+z-index: 10;
+background: rgba(255, 255, 255, 0.22);
+border: 1px solid rgba(255, 255, 255, 0.45);
+color: #ffffff;
+padding: 6px 20px;
+border-radius: 999px;
+font-family: 'Cairo', sans-serif;
+font-size: 13px;
+font-weight: 700;
+margin-bottom: 14px;
+backdrop-filter: blur(10px);
+}
+
+.stage {
+width: 100%;
+max-width: 415px;
+position: relative;
+z-index: 10;
+}
+
+.card {
+display: none;
+background: rgba(255, 255, 255, 0.95);
+border: 1px solid rgba(255, 255, 255, 0.85);
+border-radius: 26px;
+padding: 24px 20px 18px;
+box-shadow: 0 24px 55px rgba(20, 22, 26, 0.38);
+backdrop-filter: blur(14px);
+text-align: center;
+animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* خلفية بدون صورة خارجية */
+.card.scroll-card {
+background: linear-gradient(165deg, #fbf4e2 0%, #f1e1be 52%, #e6cf9d 100%);
+border: 2px solid rgba(196, 158, 66, 0.72);
+border-radius: 22px;
+padding: 34px 24px 26px;
+box-shadow:
+0 24px 55px rgba(15, 8, 10, 0.42),
+inset 0 0 0 5px rgba(255, 250, 235, 0.65),
+inset 0 0 0 7px rgba(176, 136, 48, 0.35);
+backdrop-filter: none;
+}
+
+@keyframes fadeSlideUp {
+0% { opacity: 0; transform: translateY(28px) scale(0.97); }
+100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+#nav-intro:checked ~ .stage #card-intro,
+#nav-1:checked ~ .stage #card-1,
+#nav-2:checked ~ .stage #card-2,
+#nav-3:checked ~ .stage #card-3 {
+display: block;
+}
+
+h2, .intro-title {
+font-family: 'Cairo', sans-serif;
+font-size: 22px;
+font-weight: 800;
+color: #26282e;
+margin-bottom: 12px;
+}
+
+.scroll-card h2 {
+color: #3a2716;
+font-size: 20px;
+margin-bottom: 10px;
+}
+
+.video-wrap {
+width: 100%;
+border-radius: 18px;
+overflow: hidden;
+background: #1f2024;
+margin-bottom: 14px;
+box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+
+.candle-video {
+width: 100%;
+max-height: 230px;
+object-fit: cover;
+display: block;
+}
+
+.intro-quote {
+font-family: 'Amiri', serif;
+font-size: 20px;
+line-height: 1.7;
+color: #3d4048;
+margin-bottom: 16px;
+}
+
+/* توسيط الشارة مع البطاقة وتنسيق رقم الصفحة أسفلها */
+.top-row {
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 4px;
+margin-bottom: 10px;
+}
+
+.badge {
+background: linear-gradient(180deg, rgba(255, 249, 224, 0.96), rgba(235, 214, 145, 0.92));
+color: #3a2c14;
+font-family: 'Cairo', sans-serif;
+font-size: 12px;
+font-weight: 700;
+padding: 4px 16px;
+border-radius: 999px;
+border: 1px solid rgba(150, 118, 45, 0.45);
+box-shadow: 0 4px 10px rgba(45, 34, 14, 0.14);
+}
+
+.step-dot {
+font-family: 'Cairo', sans-serif;
+font-size: 11px;
+font-weight: 700;
+color: #5c4932;
+}
+
+.msg-box {
+background: rgba(255, 252, 242, 0.72);
+border: 1px dashed rgba(138, 108, 46, 0.45);
+border-radius: 14px;
+padding: 14px 12px;
+margin-bottom: 8px;
+text-align: right;
+font-family: 'Amiri', serif;
+font-size: 19.5px;
+line-height: 1.85;
+color: #241910;
+white-space: pre-line;
+min-height: 145px;
+cursor: pointer;
+}
+
+.cursor {
+display: inline-block;
+width: 2px;
+height: 1.05em;
+background-color: #8c6618;
+vertical-align: middle;
+margin-right: 3px;
+animation: blinkCursor 0.75s infinite;
+}
+
+@keyframes blinkCursor {
+0%, 49% { opacity: 1; }
+50%, 100% { opacity: 0; }
+}
+
+.skip-hint {
+font-family: 'Cairo', sans-serif;
+font-size: 10.5px;
+color: #5e4a31;
+margin-bottom: 12px;
+display: block;
+}
+
+/* أزرار مستطيلة ناعمة بوردة في الطرف */
+.flower-btn, .flower-btn-secondary {
+position: relative;
+display: flex;
+align-items: center;
+justify-content: center;
+width: 100%;
+text-decoration: none;
+font-family: 'Cairo', sans-serif;
+font-weight: 700;
+border-radius: 999px;
+cursor: pointer;
+margin-bottom: 10px;
+padding: 11px 18px 11px 34px;
+transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.flower-btn {
+background: linear-gradient(180deg, rgba(255, 249, 224, 0.96), rgba(235, 214, 145, 0.95));
+border: 2px solid rgba(168, 134, 48, 0.55);
+color: #362512;
+font-size: 14px;
+box-shadow: 0 7px 16px rgba(45, 34, 14, 0.22);
+}
+
+.flower-btn-secondary {
+background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(226, 228, 234, 0.92));
+border: 2px solid rgba(120, 124, 136, 0.45);
+color: #36383f;
+font-size: 12.5px;
+padding: 9px 16px 9px 32px;
+box-shadow: 0 5px 12px rgba(30, 32, 38, 0.14);
+}
+
+.flower-btn:active, .flower-btn-secondary:active {
+transform: scale(0.97);
+}
+
+.flower-badge {
+position: absolute;
+left: -6px;
+top: 50%;
+transform: translateY(-50%) rotate(-12deg);
+width: 30px;
+height: 30px;
+border-radius: 50%;
+background: radial-gradient(circle at 35% 35%, #fff7cf, #e3be42 75%);
+border: 1.5px solid rgba(145, 110, 30, 0.5);
+box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 16px;
+line-height: 1;
+}
+
+/* توقيع هاجر في الجهة اليسرى باللون الأبيض */
+.page-footer-name {
+margin-top: 8px;
+padding-top: 6px;
+border-top: 1px solid rgba(255, 255, 255, 0.35);
+text-align: left;
+font-family: 'Aref Ruqaa', serif;
+font-size: 25px;
+font-weight: 700;
+color: #ffffff;
+text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+line-height: 1.2;
+}
+</style>
+</head>
+<body>
+
+<!-- زر الموسيقى وحده في الفوق -->
+<button type="button" class="top-music-btn" id="music-btn" aria-label="تشغيل أو إيقاف الموسيقى" onclick="toggleMusic(event)">🎵</button>
+
+<!-- ملف الموسيقى الخاص بك (ارفعيه بنفس الاسم في المستودع) -->
+<audio id="bg-music" src="birthday_music.mp3" loop preload="auto"></audio>
+
+<input type="radio" name="page" id="nav-intro" class="page-toggle" checked>
+<input type="radio" name="page" id="nav-1" class="page-toggle">
+<input type="radio" name="page" id="nav-2" class="page-toggle">
+<input type="radio" name="page" id="nav-3" class="page-toggle">
+
+<div class="stars-bg" aria-hidden="true">
+<span class="star" style="top:8%; left:12%;">✦</span>
+<span class="star" style="top:15%; left:85%; animation-delay:0.4s;">★</span>
+<span class="star" style="top:28%; left:16%; animation-delay:0.9s;">★</span>
+<span class="star" style="top:36%; left:88%; animation-delay:0.2s;">✦</span>
+<span class="star" style="top:54%; left:8%; animation-delay:1.1s;">✦</span>
+<span class="star" style="top:68%; left:90%; animation-delay:0.6s;">★</span>
+<span class="star" style="top:80%; left:15%; animation-delay:1.3s;">★</span>
+<span class="star" style="top:88%; left:78%; animation-delay:0.3s;">✦</span>
+</div>
+
+<div class="emojis-bg" aria-hidden="true">
+<span class="em" style="left:8%; animation-duration:7s;">🕯️</span>
+<span class="em" style="left:22%; animation-duration:9s; animation-delay:1s;">🎂</span>
+<span class="em" style="left:36%; animation-duration:8s; animation-delay:2s;">✨</span>
+<span class="em" style="left:52%; animation-duration:10s; animation-delay:0.5s;">💛</span>
+<span class="em" style="left:68%; animation-duration:7.5s; animation-delay:1.5s;">🌼</span>
+<span class="em" style="left:84%; animation-duration:8.5s; animation-delay:2.5s;">🎈</span>
+</div>
+
+<div class="top-pill">Happy Birthday To Me ✨</div>
+
+<main class="stage">
+<!-- 1. البداية -->
+<section class="card" id="card-intro">
+<div class="intro-title">Happy Birthday To Me ✨</div>
+<div class="video-wrap">
+<video class="candle-video" autoplay muted loop controls playsinline>
+<source src="candle_me.mp4" type="video/mp4" />
+</video>
+</div>
+<p class="intro-quote">
+ربي يكتبلي عام تاع خير، بركة، وطمأنينة.. اليوم نطفي شمعة فاتت ونستقبل أيامي بابتسامة 🕯️💛
+</p>
+<label for="nav-1" class="flower-btn" onclick="ensureMusicPlaying(); startTyping(1)">
+<span class="flower-badge">🌸</span>
+انتقلي إلى العبارات ←
+</label>
+<div class="page-footer-name">هاجر</div>
+</section>
+
+<!-- 2. الصفحة الأولى -->
+<section class="card scroll-card" id="card-1">
+<div class="top-row">
+<span class="badge">💌 كلمة لروحي</span>
+<span class="step-dot">1 / 3</span>
+</div>
+<h2>عام تاع خير إن شاء الله</h2>
+<div class="msg-box" onclick="finishTypingNow(1)"><span id="typed-1">ربي يكتبلي عام تاع خير، نور، وأخبار تفرح القلب من حيث لا أحتسب 💛✨
+شكراً لروحي اللي صبرت، وتعلّمت، وبقات واقفة رغم كل العواصف 🌼
+هذا العام حابة نكون أخفّ، أهدأ، وأقرب لربي ولراحة بالي، وربي يعطيني على قد نيتي 🕯️🤍</span><span class="cursor" id="cursor-1" style="display:none;"></span></div>
+<span class="skip-hint" id="hint-1">المسي الصندوق لإظهار الكلام كاملاً فوراً</span>
+<label for="nav-2" class="flower-btn" onclick="ensureMusicPlaying(); startTyping(2)">
+<span class="flower-badge">🌼</span>
+أمنياتي الجديدة ←
+</label>
+<label for="nav-intro" class="flower-btn-secondary">
+<span class="flower-badge">🕯️</span>
+رجوع للفيديو
+</label>
+<div class="page-footer-name">هاجر</div>
+</section>
+
+<!-- 3. الصفحة الثانية -->
+<section class="card scroll-card" id="card-2">
+<div class="top-row">
+<span class="badge">🌟 أمنياتي</span>
+<span class="step-dot">2 / 3</span>
+</div>
+<h2>وش نتمنى لروحي هذا العام</h2>
+<div class="msg-box" onclick="finishTypingNow(2)"><span id="typed-2">• خدمة ولا مشروع يفتحلي بيبان الرزق والبركة 🌟
+• تحويسة ولا خرجة تبدّل المورال وتنسييني في كل تعب ✨
+• قعدة هادية مع الناس اللي يقدّروني ويبغوني بصح 🫖💛
+• دعوة مستجابة، خبر يفرحني، وراحة ما تنقطعش 🎀🎂</span><span class="cursor" id="cursor-2" style="display:none;"></span></div>
+<span class="skip-hint" id="hint-2">المسي الصندوق لإظهار الكلام كاملاً فوراً</span>
+<label for="nav-3" class="flower-btn" onclick="ensureMusicPlaying(); startTyping(3)">
+<span class="flower-badge">🌸</span>
+انتقلي إلى العبارة الأخيرة ←
+</label>
+<label for="nav-1" class="flower-btn-secondary" onclick="startTyping(1)">
+<span class="flower-badge">💌</span>
+رجوع للصفحة السابقة
+</label>
+<div class="page-footer-name">هاجر</div>
+</section>
+
+<!-- 4. الصفحة الثالثة -->
+<section class="card scroll-card" id="card-3">
+<div class="top-row">
+<span class="badge">💛 عهد مع نفسي</span>
+<span class="step-dot">3 / 3</span>
+</div>
+<h2>كل عام وأنا بخير</h2>
+<div class="msg-box" onclick="finishTypingNow(3)"><span id="typed-3">هذا العام ما نرضاش غير باللي يليق بيا، وما نضيعش ضحكتي على اللي ما يستاهلهاش 💫
+يا ربي يكتبلي الخير وين ما مشيت، ويحفظلي أحبابي، ويجعل أيامي كلها أعياد وهنا 🤲💛
+Happy Birthday To Me 🎈✨</span><span class="cursor" id="cursor-3" style="display:none;"></span></div>
+<span class="skip-hint" id="hint-3">المسي الصندوق لإظهار الكلام كاملاً فوراً</span>
+<label for="nav-1" class="flower-btn" onclick="startTyping(1)">
+<span class="flower-badge">🌸</span>
+الرجوع لأول رسالة
+</label>
+<label for="nav-intro" class="flower-btn-secondary">
+<span class="flower-badge">🕯️</span>
+رجوع للفيديو
+</label>
+<div class="page-footer-name">هاجر</div>
+</section>
+</main>
+
+<script>
+// === موسيقى من ملفك الخاص (تبقى تمشي عبر الصفحات) ===
+const bgMusic = document.getElementById('bg-music');
+const musicBtn = document.getElementById('music-btn');
+let userMuted = false;
+
+function syncMusicBtn() {
+if (!bgMusic.paused) {
+musicBtn.classList.add('playing');
+musicBtn.textContent = '🎶';
+} else {
+musicBtn.classList.remove('playing');
+musicBtn.textContent = '🎵';
+}
+}
+
+function ensureMusicPlaying() {
+if (userMuted) return;
+bgMusic.play().then(syncMusicBtn).catch(() => {});
+}
+
+function toggleMusic(e) {
+e.stopPropagation();
+if (bgMusic.paused) {
+userMuted = false;
+bgMusic.play().then(syncMusicBtn).catch(() => {});
+} else {
+userMuted = true;
+bgMusic.pause();
+syncMusicBtn();
+}
+}
+
+bgMusic.addEventListener('play', syncMusicBtn);
+bgMusic.addEventListener('pause', syncMusicBtn);
+
+// تشغيل تلقائي عند أول لمسة في الصفحة
+document.addEventListener('click', function onFirstTap() {
+ensureMusicPlaying();
+document.removeEventListener('click', onFirstTap);
+}, { once: true });
+
+// === تأثير الآلة الكاتبة ===
+const fullTexts = {
+1: document.getElementById('typed-1').textContent,
+2: document.getElementById('typed-2').textContent,
+3: document.getElementById('typed-3').textContent
+};
+
+let typingTimer = null;
+
+function splitGraphemes(str) {
+if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+const seg = new Intl.Segmenter('ar', { granularity: 'grapheme' });
+return Array.from(seg.segment(str), s => s.segment);
+}
+return Array.from(str);
+}
+
+function startTyping(num) {
+if (typingTimer) clearInterval(typingTimer);
+const target = document.getElementById('typed-' + num);
+const cursor = document.getElementById('cursor-' + num);
+const hint = document.getElementById('hint-' + num);
+const text = fullTexts[num];
+if (!target || !text) return;
+
+target.textContent = '';
+if (cursor) cursor.style.display = 'inline-block';
+if (hint) hint.style.display = 'block';
+
+const chars = splitGraphemes(text);
+let i = 0;
+
+typingTimer = setInterval(() => {
+if (i < chars.length) {
+target.textContent += chars[i];
+i++;
+} else {
+clearInterval(typingTimer);
+typingTimer = null;
+if (cursor) cursor.style.display = 'none';
+if (hint) hint.style.display = 'none';
+}
+}, 32);
+}
+
+function finishTypingNow(num) {
+if (typingTimer) {
+clearInterval(typingTimer);
+typingTimer = null;
+}
+const target = document.getElementById('typed-' + num);
+const cursor = document.getElementById('cursor-' + num);
+const hint = document.getElementById('hint-' + num);
+if (target) target.textContent = fullTexts[num];
+if (cursor) cursor.style.display = 'none';
+if (hint) hint.style.display = 'none';
+}
+</script>
+</body>
+</html>
